@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+body {
+  font-family: 'Outfit', 'Inter', sans-serif;
+  @apply bg-slate-950 text-slate-100 min-h-screen selection:bg-indigo-500 selection:text-white antialiased;
+  background-image: 
+    radial-gradient(at 0% 0%, hsla(253, 20%, 7%, 1) 0, transparent 60%), 
+    radial-gradient(at 50% 0%, hsla(225, 45%, 15%, 0.25) 0, transparent 60%),
+    radial-gradient(at 100% 0%, hsla(263, 40%, 12%, 0.3) 0, transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Premium UI Panels & Elements */
+.glass-panel {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card {
+  background: rgba(30, 41, 59, 0.25);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  background: rgba(30, 41, 59, 0.4);
+  border-color: rgba(99, 102, 241, 0.25);
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px -10px rgba(99, 102, 241, 0.25);
+}
+
+/* Input glow accents */
+.input-glow {
+  transition: all 0.3s ease;
+}
+
+.input-glow:focus {
+  border-color: rgba(99, 102, 241, 0.8) !important;
+  box-shadow: 0 0 18px 0px rgba(99, 102, 241, 0.35);
+  background-color: rgba(15, 23, 42, 0.9) !important;
+}
+
+.input-glow-violet:focus {
+  border-color: rgba(168, 85, 247, 0.8) !important;
+  box-shadow: 0 0 18px 0px rgba(168, 85, 247, 0.35);
+  background-color: rgba(15, 23, 42, 0.9) !important;
+}
+
+/* Custom Responsive Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.5);
+}
+
+/* Custom Avatar Gradient styles based on index */
+.avatar-gradient-0 {
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+}
+.avatar-gradient-1 {
+  background: linear-gradient(135deg, #10b981, #3b82f6);
+}
+.avatar-gradient-2 {
+  background: linear-gradient(135deg, #f59e0b, #e11d48);
+}
+.avatar-gradient-3 {
+  background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+}
+.avatar-gradient-4 {
+  background: linear-gradient(135deg, #ec4899, #f43f5e);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.6;
+    box-shadow: 0 0 15px 0px rgba(16, 185, 129, 0.3);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 25px 4px rgba(16, 185, 129, 0.6);
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.pulsing-glow-green {
+  animation: pulseGlow 2s infinite ease-in-out;
+}
+
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.04) 20%,
+    rgba(255, 255, 255, 0.08) 60%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmer 2s infinite;
+  content: '';
+}
+
+/* Micro bounce animation for prompts */
+@keyframes bounceShort {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-bounce-short {
+  animation: bounceShort 2s infinite ease-in-out;
+}
